@@ -1,0 +1,19 @@
+[general]
+name=IDE-Sisema MG Browser
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Navegador de +1.500 camadas WMS/WFS/GeoTIFF do IDE-Sisema MG, Triagem Ambiental (DN 217), Dossiê PDF, Entorno por Raio e Exportação Multi-Formato
+about=Plugin PyQGIS (QGIS 3.22+ e QGIS 4 / Qt6) para integração direta com o portal IDE-Sisema Minas Gerais (SEMAD / IEF / IGAM / FEAM): catálogo com 1.523 camadas WMS/WFS (com Map Tips automáticos) e streaming de rasters GeoTIFF (/vsicurl/), localizador dos 853 municípios de MG com Bacias IGAM e URGA, Análise de Entorno Ambiental por raio (1 a 10 km), Triagem Ambiental (20 camadas por ponto ou polígono CAR/empreendimento) com Dossiê Executivo em PDF, exportação multi-formato (GPKG, DXF, XLSX, KML) e Prancha Rápida A4.
+version=1.0.0
+author=Rafael Mourao
+email=rafaeltst14@hotmail.com
+category=Web
+icon=icon.svg
+tags=ide-sisema,sisema,minas gerais,meio ambiente,licenciamento,dn 217,ief,igam,feam,semad,wms,wfs
+homepage=https://github.com/rafmourao2016/ide-sisema-browser
+repository=https://github.com/rafmourao2016/ide-sisema-browser
+tracker=https://github.com/rafmourao2016/ide-sisema-browser/issues
+experimental=False
+deprecated=False
+changelog=1.0.0 - Versão inicial com catálogo completo (1.523 camadas IDE-Sisema MG), streaming GeoTIFF (/vsicurl/), localizador de municípios MG, Análise de Entorno Ambiental, Triagem DN 217 (20 camadas) com Dossiê PDF, exportação GPKG/DXF/XLSX/KML e Prancha Rápida.
