@@ -353,7 +353,7 @@ def _ensure_municipalities_index(timeout: int = 20) -> List[Dict[str, str]]:
         "typeNames": "IDE:ide_1108_mg_municipios_ch_pol",
         "propertyName": "geocodigo,nome,sigla_ch,bacia_fede,nomeurga",
         "outputFormat": "application/json",
-        "count": "1000",
+        "count": "2000",
     }
     url = f"{GEOSERVER_WFS_URL}?{urllib.parse.urlencode(params)}"
     raw = _http_get_bytes(url, timeout=timeout)
@@ -361,23 +361,28 @@ def _ensure_municipalities_index(timeout: int = 20) -> List[Dict[str, str]]:
     if not isinstance(payload, dict):
         return []
 
-    rows: List[Dict[str, str]] = []
+    rows_by_code: Dict[str, Dict[str, str]] = {}
     for feat in payload.get("features") or []:
         props = feat.get("properties") or {}
         nome = str(props.get("nome") or "").strip()
-        if not nome:
+        geocodigo = str(props.get("geocodigo") or "").strip()
+        if not nome or not geocodigo:
             continue
-        rows.append(
-            {
-                "nome": nome,
-                "norm": _norm_text(nome),
-                "geocodigo": str(props.get("geocodigo") or "").strip(),
-                "sigla_ch": str(props.get("sigla_ch") or "").strip(),
-                "bacia_fede": str(props.get("bacia_fede") or "").strip(),
-                "nomeurga": str(props.get("nomeurga") or "").strip(),
-            }
-        )
-    rows.sort(key=lambda r: r["nome"])
+        sigla_ch = str(props.get("sigla_ch") or "").strip()
+        if geocodigo in rows_by_code:
+            existing_ch = rows_by_code[geocodigo]["sigla_ch"]
+            if sigla_ch and sigla_ch not in existing_ch.split("/"):
+                rows_by_code[geocodigo]["sigla_ch"] = f"{existing_ch}/{sigla_ch}" if existing_ch else sigla_ch
+            continue
+        rows_by_code[geocodigo] = {
+            "nome": nome,
+            "norm": _norm_text(nome),
+            "geocodigo": geocodigo,
+            "sigla_ch": sigla_ch,
+            "bacia_fede": str(props.get("bacia_fede") or "").strip(),
+            "nomeurga": str(props.get("nomeurga") or "").strip(),
+        }
+    rows = sorted(rows_by_code.values(), key=lambda r: r["nome"])
     _MUNICIPALITIES_MEM_CACHE.extend(rows)
     return _MUNICIPALITIES_MEM_CACHE
 
